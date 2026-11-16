@@ -1,4 +1,5 @@
 <?php 
+    require('connection.php');
     $pageTitle = "Profile";
     require('header.php');
 
