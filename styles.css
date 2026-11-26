@@ -27,6 +27,7 @@ h1,h2,h3,h4,h5,h6{
     font-family: 'new-kansas-swash';
 }
 
+
 /* GLOBAL CLASSES */
 .bold{
     font-weight: bold;
@@ -46,16 +47,46 @@ h1,h2,h3,h4,h5,h6{
     background-color: #d29a16;
     box-shadow: inset 0 -3px 5px rgba(0,0,0,0.5);
 }
+
+
+
 /* SMALL SCREEN DESIGN */
 
-/* ----------- Main  Header */
+
+/* ----------- HEADMAST */
 header{
     padding: 1rem;
 }
 header h1{
     margin: 0;
 }
+/* ----------- FOOTER */
+footer{
+    position:sticky;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 75%;
+    background-color: var(--last-call);
+    margin: 0;
+    padding: 1rem 2rem;
+}
+footer nav ul{
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
 
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+footer nav ul li a{
+    text-decoration: 0;
+    color: white;
+}
+
+
+/* --- HOMEPAGE */
  /* ----------- Hero Section */
 #hero-section{
     position: relative;
@@ -116,32 +147,29 @@ header h1{
     padding: .5rem;
     border-radius: 1rem;
 }
+/* --- LOCATIONS PAGE */
 
-/* --------- Footer */
-footer{
-    position:sticky;
-    bottom: 0;
-    left: 0;
-    z-index: 1;
-    opacity: 75%;
-    background-color: var(--last-call);
-    margin: 0;
-    padding: 1rem 2rem;
-}
-footer nav ul{
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
 
-    list-style: none;
-    padding-left: 0;
-    margin: 0;
+/* --- PASSPORT PAGE */
+#passport-card{
+    background: var(--malted-sky);
+    color: var(--last-call);
 }
-footer nav ul li a{
-    text-decoration: 0;
-    color: white;
+#passport-info{
+    border: 2px solid var(--last-call);
+
+    tbody tr th img{
+        width: 100%;
+    }
+}
+#passport-locations{
+    thead{
+        color: white;
+        background: var(--last-call);
+    }
 }
 
+/* --- PROFILE PAGE */
 /* ----------- Login | Sign Up */
 form{
     display: flex;
