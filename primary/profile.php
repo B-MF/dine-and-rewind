@@ -1,7 +1,7 @@
 <?php 
     require('connection.php');
     $pageTitle = "Profile";
-
+    require('header.php');
     
     if(isset($_COOKIE['logged_in']) || isset($_POST['login'])){
         print `
@@ -13,7 +13,7 @@
         header('Location: login.php');
     }
 
-    require('header.php');
+    
 
     //Redirect to login if not logged in
     //Template Structure
