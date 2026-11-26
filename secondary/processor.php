@@ -1,7 +1,12 @@
 <?php
     require('connection.php');
 
-    if(isset($_POST['login'])){
+    if(isset($_POST['logout'])) {
+        //destroy logged_in cookie
+        setcookie("logged_in","",strtotime("-1 day"));
+
+        header('Location: profile.php');
+    } else if(isset($_POST['login'])){
 
         //Retrieve data matching user's email
         $userEmail = mysqli_real_escape_string($connection, $_POST['email']);
@@ -40,4 +45,6 @@
 
 
     }
+
+
 ?>

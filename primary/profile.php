@@ -34,6 +34,9 @@
             </div>
             <button id="edit_acc">Edit Account</button>
             <button id="delete_acc">Delete Account</button>
+            <form action="processor.php" method="post">
+                <input type="submit" name="logout" value="Logout">
+            </form>
 
 <?php } ?>
 
