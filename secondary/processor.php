@@ -8,18 +8,20 @@
         $emailQuery = "SELECT * FROM users WHERE email = '$userEmail'";
         $sql = mysqli_query($connection,$emailQuery);
         $row = mysqli_fetch_assoc($sql);
+        $row_cnt = mysqli_num_rows($sql);
 
         //if the email exists in the database...
         //if number of rows = 0 blank OR if the array is empty (fetch assoc)
-        if(){
-
+        if( $row_cnt != 0){
+            $uEmail = $row['email'];
             //set logged in cookie
-            setcookie("logged_in",true,strtotime("+7 days"));
+            setcookie("logged_in",$uEmail,strtotime("+7 days"));
+
         } else {
             header('Location: error.php?error=login');
         }
 
-        print "Welcome".$row['first_name'];
+        header('Location: profile.php');
 
 
     } else if (isset($_POST['signup'])){

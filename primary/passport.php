@@ -6,8 +6,10 @@
     $bsql = mysqli_query($connection,$businessQuery);
     
     if(isset($_COOKIE['logged_in'])){
+        $uEmail = $_COOKIE['logged_in'];
+        
         //Collect logged in user's data
-        $userQuery = "SELECT first_name, stamps FROM users WHERE user_id = "; //where the user id is the logged in user's id
+        $userQuery = "SELECT first_name, stamps FROM users WHERE email = '$uEmail'"; //where the user id is the logged in user's id
         $usql = mysqli_query($connection,$userQuery);
         $urow = mysqli_fetch_assoc($usql);
     }
@@ -21,37 +23,29 @@
 <div id="passport-card">  
     <h2><?php if(isset($_COOKIE['logged_in'])){print $urow['first_name']."'s";} else { print "Guest";}?> Passport</h2>
     
-    <table id="passport-info">
-        <thead>
-            <tr>
-                <th>Started</th>
-                <th>Completed</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <?php 
-                if(isset($_COOKIE['logged_in'])){
-                    print '
-                        <th></th>
-                        <th></th>
-                        <th><img src="./assets/imgs/dineandrewindlogo.png" alt="Dine and Rewind Logo"></th>
-                    ';
-                
+    <div id="passport-info">
+        <div id="start">
+            <h3>Date Started</h3>
+            <p><?php 
+                if(isset($urow['date_start'])){
+                    print $urow['date_start'];
                 } else {
-                    print '
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                        <th><img src="./assets/imgs/dineandrewindlogo.png" alt="Dine and Rewind Logo"></th>
-                    ';
+                    print "Collect your first stamp to start";
                 }
-                ?>
-            </tr>
-        </tbody>
-    </table>
+                ?></p>
+        </div>
+        <div id="end">
+            <h3>Date Started</h3>
+            <p><?php 
+                if(isset($urow['date_end'])){
+                    print $urow['date_end'];
+                } else {
+                    print "Collect all stamps to complete";
+                }
+                ?></p>
+        </div>
+        <div><img src="./assets/imgs/dineandrewindlogo.png" alt="Dine and Rewind Logo"></div>
+    </div>
 
     <table id="passport-locations">
         <thead>
@@ -71,13 +65,12 @@
                             <td><a href="passcodes.php">Enter Secret Note</a></td>
                         </tr>
                     '; // OPTION: a. password form in notes column to reveal stamp | b. link to passcode entry
-
                 }
             ?>
         </tbody>
     </table>
     
-    <p>Thank you, come again!</p>
+    <p id="farewell">Thank you, come again!</p>
 </div>
 
 

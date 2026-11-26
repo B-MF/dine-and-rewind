@@ -11,22 +11,32 @@
 
     require('connection.php');
     $pageTitle = " D&R - Profile";
-
-    require('header.php');
     
     if(isset($_COOKIE['logged_in']) || isset($_POST['login'])){
-        print `
-            <div id="information-card">
-                <h2>$row['first_name'] $row['last_name']</h2>
-                <p>$row['email']</p>
-            </div>
-            <button id="edit_acc">Edit Account</button>
-            <button id="delete_acc">Edit Account</button>
-        `;
+        $uEmail = $_COOKIE['logged_in'];
+        
+        //Collect logged in user's data
+        $userQuery = "SELECT * FROM users WHERE email = '$uEmail'";
+        $usql = mysqli_query($connection,$userQuery);
+        $urow = mysqli_fetch_assoc($usql);
+
     } else {
         header('Location: login.php');
     }
-?>
+
+    require('header.php');
+
+    if(isset($_COOKIE['logged_in']) || isset($_POST['login'])){?>
+
+            <div id="information-card">
+                <h2><?php print $urow['first_name']. $urow['last_name']; ?></h2>
+                <p><?php print $urow['email']; ?></p>
+            </div>
+            <button id="edit_acc">Edit Account</button>
+            <button id="delete_acc">Delete Account</button>
+
+<?php } ?>
+
 
 
 <?php require('footer.php'); ?>

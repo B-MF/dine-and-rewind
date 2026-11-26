@@ -148,25 +148,69 @@ footer nav ul li a{
     border-radius: 1rem;
 }
 /* --- LOCATIONS PAGE */
-
+.pin{
+    border: 2px solid red;
+}
+.pin:hover{
+    z-index: 1;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
 
 /* --- PASSPORT PAGE */
 #passport-card{
     background: var(--malted-sky);
     color: var(--last-call);
+    padding: 2rem;
+
+     h2{
+        text-align: center;
+        font-size: 2rem;
+        margin: 0;
+    }
 }
 #passport-info{
-    border: 2px solid var(--last-call);
+    display: flex;
+    overflow: none;
 
-    tbody tr th img{
+    margin: 1rem 0;
+    border: 2px solid var(--last-call);
+    border-right: none;
+
+    div{
+        border-right: 2px solid var(--last-call);
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+    }
+    h3{
+        margin: 0;
+        padding: 1rem;
+    }
+    p{
+        margin: 0;
+        padding: 0 1rem 1rem 1rem;
+    }
+
+    img{
         width: 100%;
     }
 }
 #passport-locations{
+    border-collapse: collapse;
+    width: 100%;
+
     thead{
         color: white;
         background: var(--last-call);
     }
+
+    th, td{
+        border: 2px solid var(--last-call);
+        padding: 1rem;
+    }
+}
+#farewell{
+    text-align: end;
 }
 
 /* --- PROFILE PAGE */
