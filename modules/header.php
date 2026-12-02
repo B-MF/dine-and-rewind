@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dine & Rewind - <?php print $pageTitle; ?></title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" type="module"></script>
 </head>
 <body>
     <header>

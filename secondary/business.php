@@ -10,24 +10,32 @@
     
     require('header.php');
 ?>
+<div id="business-page">
+    <img src="https://placeholder.com/400x300" alt="Location-hero placeholder" id="business-img">
 
-<img src="https://placeholder.com/400x300" alt="Location-hero placeholder">
+    <h2><?php print $row['name']?></h2>
+    <p><?php print $row['address'] ?></p>
 
-<h2><?php print $row['name']?></h2>
+    <h3>Gotta Try</h3>
+    <p><?php print $row['gotta_try']?></p>
+    
+    <div id="foods-box">
+        <div class=specials-card>
+            <p>Special Menu Item</p>
+        </div>
+        <a href="<?php print $row['website'] ?>" class="button" target="_blank">Visit <?php print $row['name']?></a>
+    </div>
 
-<p><?php print $row['description']?></p>
+    <h3>Interior Design</h3>
+    <p><?php print $row['interior_design']?></p>
 
-<p><?php print $row['address'] ?></p>
+    <h3>Fun Facts</h3>
+    <p><?php print $row['fun_facts']?></p>
 
-<div class=specials-card>
-    <p>Special Menu Item</p>
+    <!-- <img src="https://placeholder.com/400x300" alt="google maps placeholder" id="map"> -->
+    
+    <iframe src="<?php print $row['map']?>" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
-
-<a href="#" class="button">Visit <?php print $row['name']?>'s Menu</a>
-
-<img src="https://placeholder.com/400x300" alt="google maps placeholder" id="map">
-
-
 
 <?php 
     require('footer.php');

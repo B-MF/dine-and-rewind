@@ -15,14 +15,19 @@
             <source src="https://cdn.pixabay.com/video/2016/05/12/3152-166336023_large.mp4">
         </video> -->
     </div>
-    <div id="hero-content">
+    <!-- <div id="hero-content">
         <h2>Discover Calgary</h2>
-        <p>Explore vintage-inspired restaurants and bars and collect stamps along the way for a chance to win prizes!</p>
-    </div>
+    <p>Explore vintage-inspired restaurants and bars and collect stamps along the way for a chance to win prizes!</p>
+    </div> -->
 </section>
 
-<h2>Stamps and Prizes</h2>
-<p>Collect stamps at each location and complete your passports to enter a chance to win a prize package!</p>
+<section id="details">
+    <h2>Discover Calgary</h2>
+    <p>Explore vintage-inspired restaurants and bars and collect stamps along the way for a chance to win prizes!</p>
+
+    <h2>Stamps and Prizes</h2>
+    <p>Collect stamps at each location and complete your passports to enter a chance to win a prize package!</p>
+</section>
 
 <section id="specials">
     <h2>D&R Specials</h2>
@@ -52,13 +57,13 @@
     </div>
 </section>
 
-<section id="frequently-asked">
+<section id="faq">
     <h2>Frequently Asked Questions</h2>
 
-    <p class="bold">How do I create an account?</p>
-    <p>Click on 'Account' in the navigation bar which will take you to a sign up/ login page.</p>
+    <h3 class="bold">How do I create an account?</h3>
+    <p>Click on 'Account' in the navigation bar. Click on sign up and fill out the form!</p>
 
-    <p class="bold">How do I add stamps to my digital passport?</p>
+    <h3 class="bold">How do I add stamps to my digital passport?</h3>
     <p>You need an account to add stamps to your passport. Once you have an account, each location on their business page or the passport has a button that prompts you for a secret passcode, provide the location's unique passcode and the stamp will be added to your account!</p>
 
 

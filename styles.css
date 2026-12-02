@@ -20,8 +20,9 @@ body{
     display: flex;
     flex-direction: column;
 
-    background-color: var(--fior-di-latte);
-    color: var(--cold-beer);
+    background-color: var(--last-call);
+    color: var(--fior-di-latte);
+
 }
 h1,h2,h3,h4,h5,h6{
     font-family: 'new-kansas-swash';
@@ -35,10 +36,13 @@ h1,h2,h3,h4,h5,h6{
 .button{
     background-color: var(--chicken-palm);
     color: var(--cold-beer);
+    font-family: 'new-kansas-swash';
+    font-size: 1.5rem;
 
-    padding: 0.5rem 1rem;
-    border-radius: 15px;
-
+    padding: 0.5rem 1rem 0.25rem 1rem;
+    border: none;
+    border-radius: 2rem;
+    width: fit-content;
     box-shadow: 0 3px 5px rgba(0,0,0,0.5);
 
     text-decoration: none;
@@ -47,7 +51,13 @@ h1,h2,h3,h4,h5,h6{
     background-color: #d29a16;
     box-shadow: inset 0 -3px 5px rgba(0,0,0,0.5);
 }
-
+.container{
+    background-color: var(--coney-fries);
+    border: 5px dotted var(--chicken-palm);
+    border-radius: 20px;
+    box-shadow: 0 0 15px var(--chicken-palm);
+    color: var(--fior-di-latte);
+}
 
 
 /* SMALL SCREEN DESIGN */
@@ -86,7 +96,7 @@ footer nav ul li a{
 }
 
 
-/* --- HOMEPAGE */
+/* ----------------------------- HOMEPAGE */
  /* ----------- Hero Section */
 #hero-section{
     position: relative;
@@ -119,12 +129,15 @@ footer nav ul li a{
 }
 /* #hero-content h2{font-family: 'new-kansas-swash';}
  */
-
+/* ------------ Details Section */
+#details{
+    padding: 0 1rem;
+}
 /* -------- Specials Section */
 #specials{
     background-color: var(--coney-fries);
-    border-bottom-right-radius: 2rem;
-    border-top-left-radius: 2rem;
+    /* border-bottom-right-radius: 2rem;
+    border-top-left-radius: 2rem; */
     padding: 1rem 0;
 
     h2, p{
@@ -141,13 +154,69 @@ footer nav ul li a{
     padding: 1rem;
 }
 .specials-card{
-    background-color: var(--malted-sky);
+    background-color: var(--fior-di-latte);
+    color: var(--cold-beer);
 
     align-content: center;
     padding: .5rem;
     border-radius: 1rem;
 }
-/* --- LOCATIONS PAGE */
+#faq{
+    padding: 0 1rem;
+}
+/* ------------------------ LOCATIONS PAGE */
+/* ------- List View */
+.cardbox{
+    /* display: flex;
+    flex-direction: column; */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+}
+.card{
+    border-radius: 1rem;
+    background-color: var(--fior-di-latte);
+}
+.card:hover{
+    box-shadow: 0 0 15px var(--chicken-palm);
+}
+#list-page{
+    display: flex;
+    flex-direction: column;
+}
+#location-view-btn{
+    align-self: center;
+}
+#locations-cardbox li{
+    list-style: none;
+    height: 100%;
+
+    a{
+        text-decoration: none;
+    }
+
+    a img{
+        width: 100%;
+        border-radius: 1rem 1rem 0 0 ;
+    }
+
+    a p{
+        text-align: center;
+        color: var(--cold-beer);
+        /* width: 100%; */
+        padding: 1rem;
+        margin: 0;
+    }
+}
+
+/* -------- Map View */
+#map-page{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .pin{
     border: 2px solid red;
 }
@@ -156,43 +225,40 @@ footer nav ul li a{
     box-shadow: 0 0 5px rgba(0,0,0,0.5);
 }
 
-/* --- PASSPORT PAGE */
-#passport-card{
+
+/* --------- Business Page */
+#business-page{
+    display: flex;
+    flex-direction: column;
+
+    iframe{
+        align-self: center;
+        padding: 1rem;
+    }
+
+    h2, h3, p{
+        padding: 0 1rem;
+    }
+}
+#business-img{
+    width: 100%;
+}
+#foods-box{
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+/* ------------------------- PASSPORT PAGE */
+#passport-page{
     background: var(--malted-sky);
     color: var(--last-call);
-    padding: 2rem;
+    padding: 2rem 0;
 
      h2{
         text-align: center;
         font-size: 2rem;
         margin: 0;
-    }
-}
-#passport-info{
-    display: flex;
-    overflow: none;
-
-    margin: 1rem 0;
-    border: 2px solid var(--last-call);
-    border-right: none;
-
-    div{
-        border-right: 2px solid var(--last-call);
-        align-items: center;
-        justify-content: center;
-        flex: 1;
-    }
-    h3{
-        margin: 0;
-        padding: 1rem;
-    }
-    p{
-        margin: 0;
-        padding: 0 1rem 1rem 1rem;
-    }
-
-    img{
-        width: 100%;
     }
 }
 #passport-locations{
@@ -206,18 +272,91 @@ footer nav ul li a{
 
     th, td{
         border: 2px solid var(--last-call);
-        padding: 1rem;
+        padding: 0.5rem;
     }
+}
+.stamp{
+    width: 100%;
+}
+.hidden{opacity: 0;}
+.code-btn{
+    font-size: 1.25rem
 }
 #farewell{
     text-align: end;
 }
 
-/* --- PROFILE PAGE */
+/* -------------------- PROFILE PAGE */
 /* ----------- Login | Sign Up */
 form{
     display: flex;
     flex-direction: column;
+    gap: 1rem;
+}
+#login-signup-page{
+    width: 70%;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+#toggle-box{
+    align-self: center;
+    margin: 1rem;
+    padding: 0.25rem;
+    background-color: var(--malted-sky);
+    border-radius: 2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.login-signup-btn{
+    font-family: 'new-kansas-swash';
+    text-decoration: none;
+    font-size: 1.75rem;
+    border-radius: 2rem;
+    padding: 0.5rem;
+
+    color: var(--last-call);
+    align-self: center;
+}
+.active{
+    background-color: var(--chicken-palm);
+}
+
+#login-signup-box{
+    h2, p{
+        text-align: center;
+    }
+
+    padding: 1rem;
+}
+
+#login-btn, #signup-btn{ /* Form */
+    align-self: flex-end;
+}
+
+/* ------ Profile Page */
+#profile-page{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+#information-card{
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#edit-acc{
+    display: inline;
+}
+#logout{
+    width: fit-content;
+}
+#delete-acc{
+    margin-top: 3rem;
 }
 
 /* MEDIUM SCREENS */

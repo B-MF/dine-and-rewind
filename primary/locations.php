@@ -10,13 +10,22 @@
 
     require('header.php'); 
 ?>
-<a href="map-view.php" class="button">Map View</a>
-<ul>
-    <?php 
-        while($row = mysqli_fetch_assoc($sql)){
-            print '<li><a href="business.php?id='.$row['business_id'].'">'.$row['name'].'</a></li>';
-        }
-    ?>
-</ul>
+<div id="list-page">
+    <a href="map-view.php" class="button" id="location-view-btn">Map View</a>
+    
+    <ul class="cardbox" id="locations-cardbox">
+        <?php 
+            while($row = mysqli_fetch_assoc($sql)){
+                print '<li class="card">
+                <a href="business.php?id='.$row['business_id'].'">
+                    
+                    <img src="https://placeholder.com/400x300" alt="placeholder img">
+
+                    <p>'.$row['name'].'</p>
+                </a></li>';
+            }
+        ?>
+    </ul>
+</div>
 
 <?php require('footer.php'); ?>

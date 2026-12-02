@@ -27,17 +27,27 @@
     require('header.php');
 
     if(isset($_COOKIE['logged_in']) || isset($_POST['login'])){?>
-
+        <div id="profile-page">
             <div id="information-card">
                 <h2><?php print $urow['first_name']. $urow['last_name']; ?></h2>
                 <p><?php print $urow['email']; ?></p>
+                <button id="edit-acc" class="button">Edit Icon</button>
             </div>
-            <button id="edit_acc">Edit Account</button>
-            <button id="delete_acc">Delete Account</button>
+
+            
+            <dialog id="delete-modal">
+                <h3>Are you sure?</h3>
+                <p>All of your progress will be deleted</p>
+                <button class="button" id="close-delete">Cancel</button>
+                <button class="button" id="delete-confirm">Delete</button>
+            </dialog>
+
             <form action="processor.php" method="post">
-                <input type="submit" name="logout" value="Logout">
+                <input type="submit" name="logout" value="Logout" id="logout" class="button">
             </form>
 
+            <button id="delete-acc" class="button">Delete Account</button>
+        </div>
 <?php } ?>
 
 

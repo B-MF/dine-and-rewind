@@ -9,9 +9,10 @@
 
     require('header.php'); 
 ?>
-<a href="locations.php" class="button">List View</a>
+<div id="map-page">
+    <a href="locations.php" class="button" id="location-view-btn">List View</a>
 
-<?php 
-require('map-svg.php');
-require('footer.php'); 
-?>
+    <?php require('map-svg.php');?>
+</div>
+
+<?php require('footer.php'); ?>
